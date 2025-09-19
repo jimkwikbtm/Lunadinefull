@@ -1,0 +1,16 @@
+2025-09-19 14:54:04 - Database Error: SQLSTATE[HY000]: General error: 1 no such table: AdminLogs
+SQL: INSERT INTO AdminLogs (user_id, action, description, metadata, ip_address, user_agent, created_at) 
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+Params: [1,"PAGE_ACCESS","Accessed index.php","{\"page\":\"index.php\",\"query_params\":[],\"method\":\"GET\"}","::1","Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/140.0.0.0 Safari\/537.36","2025-09-19 14:54:04"]
+2025-09-19 14:56:50 - Database Error: SQLSTATE[HY000]: General error: 1 no such table: AdminLogs
+SQL: INSERT INTO AdminLogs (user_id, action, description, metadata, ip_address, user_agent, created_at) 
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+Params: [1,"PAGE_ACCESS","Accessed index.php","{\"page\":\"index.php\",\"query_params\":[],\"method\":\"GET\"}","::1","Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/140.0.0.0 Safari\/537.36","2025-09-19 14:56:50"]
+2025-09-19 14:57:37 - Database Error: SQLSTATE[HY000]: General error: 1 no such table: AdminLogs
+SQL: INSERT INTO AdminLogs (user_id, action, description, metadata, ip_address, user_agent, created_at) 
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+Params: [1,"PAGE_ACCESS","Accessed index.php","{\"page\":\"index.php\",\"query_params\":[],\"method\":\"GET\"}","::1","Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/140.0.0.0 Safari\/537.36","2025-09-19 14:57:37"]
+2025-09-19 14:59:00 - Database Error: SQLSTATE[HY000]: General error: 1 no such table: AdminLogs
+SQL: INSERT INTO AdminLogs (user_id, action, description, metadata, ip_address, user_agent, created_at) 
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+Params: [1,"PAGE_ACCESS","Accessed index.php","{\"page\":\"index.php\",\"query_params\":[],\"method\":\"GET\"}","::1","Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/140.0.0.0 Safari\/537.36","2025-09-19 14:59:00"]

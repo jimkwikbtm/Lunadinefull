@@ -1,0 +1,606 @@
+===============================================================================
+LUNADINE RESTAURANT ADMIN PANEL - COMPREHENSIVE DEVELOPMENT PLAN
+===============================================================================
+
+PROJECT OVERVIEW:
+-----------------
+The Lunadine Admin Panel is a role-based administrative system designed to manage 
+all aspects of a multi-branch restaurant operation. The system will feature 
+session-based authentication, Firebase web push notifications, and granular 
+access control for different user roles.
+
+TARGET ROLES (Hierarchy from highest to lowest):
+----------------------------------------------
+1. ADMIN - Full system access (Developer level)
+2. RESTAURANT OWNER - Multi-branch management
+3. MANAGER - Single branch management
+4. BRANCH MANAGER - Day-to-day operations
+5. CHEF - Kitchen operations
+6. WAITER - Floor operations
+7. DELIVERY RIDER - Delivery management
+8. RESTAURANT STAFF - Basic operations
+
+TECHNOLOGY STACK:
+-----------------
+- Backend: PHP 7.4+ with SQLite database
+- Frontend: HTML5, CSS3, Vanilla JavaScript
+- Authentication: Session-based with secure cookies
+- Notifications: Firebase Cloud Messaging (FCM) Web Push
+- File Management: JSON configuration files
+- Security: CSRF protection, XSS prevention, SQL injection protection
+
+DATABASE ANALYSIS (Current Structure):
+------------------------------------
+EXISTING TABLES:
+- Roles: role_id, role_name, permissions (JSON), description, hierarchy_level
+- Users: user_id, role_id, branch_id, full_name, username, password_hash, email, etc.
+- AdminSessions: session_id, user_id, expires_at, created_at
+- RestaurantDetails: Overall restaurant configuration
+- Branches: Multi-branch management
+- BranchSettings: Branch-specific configurations
+- MenuCategories, MenuItems_Global, BranchMenu: Menu management
+- Tables: Restaurant table management
+- Orders, OrderItems: Order processing
+- Promotions: Marketing and discounts
+- ServiceRequests: Customer service management
+- Feedback: Customer feedback system
+
+REQUIRED NEW TABLES:
+- AdminLogs: Activity logging
+- Notifications: Push notification management
+- UserDevices: Device registration for push notifications
+- Settings: Global system settings
+- FeatureFlags: Feature toggle system for Admin
+
+ADMIN PANEL MODULES:
+-------------------
+
+1. AUTHENTICATION MODULE
+   - Session-based login system
+   - Role-based access control
+   - Password reset functionality
+   - Account lockout protection
+   - Last login tracking
+   - Session management (view/terminate sessions)
+
+2. DASHBOARD MODULE
+   - Real-time statistics overview
+   - Sales analytics (daily/weekly/monthly)
+   - Order status monitoring
+   - Staff performance metrics
+   - Customer feedback summary
+   - System health monitoring
+
+3. USER MANAGEMENT MODULE
+   - User creation, editing, deletion
+   - Role assignment and permission management
+   - Branch assignment for users
+   - User activity logs
+   - Bulk user operations
+   - User import/export functionality
+
+4. ROLE & PERMISSION MODULE
+   - Role creation and management
+   - Granular permission system
+   - Permission templates
+   - Role hierarchy management
+   - Permission inheritance
+   - Audit trail for permission changes
+
+5. BRANCH MANAGEMENT MODULE
+   - Multi-branch operations
+   - Branch creation and configuration
+   - Branch settings management
+   - Branch-specific menus
+   - Branch performance analytics
+   - Inter-branch transfers
+
+6. MENU MANAGEMENT MODULE
+   - Global menu item management
+   - Category management
+   - Branch-specific menu customization
+   - Pricing management per branch
+   - Inventory tracking
+   - Menu item availability scheduling
+   - Allergen and dietary information
+
+7. ORDER MANAGEMENT MODULE
+   - Real-time order monitoring
+   - Order status updates
+   - Order assignment to staff
+   - Order history and analytics
+   - Bulk order operations
+   - Order cancellation management
+   - Delivery tracking integration
+
+8. TABLE MANAGEMENT MODULE
+   - Table creation and configuration
+   - QR code generation for tables
+   - Table status monitoring
+   - Table capacity management
+   - Floor plan visualization
+   - Table service requests
+
+9. STAFF MANAGEMENT MODULE
+   - Staff scheduling
+   - Performance tracking
+   - Shift management
+   - Staff availability
+   - Task assignment
+   - Staff communication
+
+10. PROMOTION & MARKETING MODULE
+    - Promotion creation and management
+    - Discount code generation
+    - Branch-specific promotions
+    - Promotion analytics
+    - Customer targeting
+    - Loyalty program integration
+
+11. CUSTOMER SERVICE MODULE
+    - Service request management
+    - Customer feedback handling
+    - Response templates
+    - Service quality metrics
+    - Customer complaint resolution
+    - Satisfaction surveys
+
+12. REPORTING & ANALYTICS MODULE
+    - Sales reports
+    - Inventory reports
+    - Staff performance reports
+    - Customer behavior analytics
+    - Financial reports
+    - Custom report builder
+
+13. NOTIFICATION MODULE
+    - Firebase web push integration
+    - Real-time notifications
+    - Notification templates
+    - User notification preferences
+    - Notification scheduling
+    - Notification analytics
+
+14. SYSTEM SETTINGS MODULE
+    - Global configuration management
+    - Feature toggle system
+    - System maintenance mode
+    - Backup and restore
+    - System logs monitoring
+    - Security settings
+
+15. INTEGRATION MODULE
+    - Payment gateway integration
+    - Third-party delivery services
+    - Accounting software integration
+    - SMS/email services
+    - Social media integration
+
+PERMISSION MATRIX (By Role):
+----------------------------
+
+ADMIN (Full Access):
+- Complete system access
+- User and role management
+- System configuration
+- Database operations
+- Feature toggles
+- System logs and monitoring
+- All other permissions
+
+RESTAURANT OWNER:
+- Multi-branch management
+- User management (except Admin)
+- Financial overview
+- Marketing and promotions
+- Reporting and analytics
+- Cannot modify system settings
+
+MANAGER:
+- Single branch management
+- Staff management (within branch)
+- Order management (within branch)
+- Menu management (within branch)
+- Reporting (branch-specific)
+- Cannot create other managers
+
+BRANCH MANAGER:
+- Day-to-day operations
+- Staff scheduling
+- Order monitoring
+- Table management
+- Service request handling
+- Limited reporting access
+
+CHEF:
+- Kitchen order management
+- Menu item preparation
+- Inventory management (kitchen)
+- Preparation time tracking
+- Kitchen staff coordination
+
+WAITER:
+- Table management
+- Order taking and modification
+- Customer service
+- Bill generation
+- Table status updates
+- Customer feedback collection
+
+DELIVERY RIDER:
+- Delivery order management
+- Delivery status updates
+- Route optimization
+- Customer communication
+- Delivery analytics
+
+RESTAURANT STAFF:
+- Basic order viewing
+- Service request handling
+- Limited customer interaction
+- Status updates
+- Basic reporting
+
+SECURITY IMPLEMENTATION:
+------------------------
+
+1. Authentication Security:
+   - Secure session management
+   - Password hashing (bcrypt)
+   - CSRF protection
+   - Rate limiting
+   - Account lockout after failed attempts
+   - Session timeout management
+
+2. Data Security:
+   - Input validation and sanitization
+   - SQL injection prevention
+   - XSS protection
+   - Secure file upload handling
+   - Data encryption for sensitive information
+
+3. Access Control:
+   - Role-based permissions
+   - IP-based restrictions
+   - Time-based access restrictions
+   - Activity logging
+   - Session hijacking prevention
+
+FIREBASE INTEGRATION:
+--------------------
+
+1. Push Notification System:
+   - Real-time order notifications
+   - Service request alerts
+   - Staff communication
+   - System alerts
+   - Marketing notifications
+
+2. Implementation:
+   - Firebase Cloud Messaging (FCM)
+   - Service worker registration
+   - Device token management
+   - Notification templates
+   - User preference management
+
+FILE STRUCTURE:
+---------------
+
+admin/
+├── index.php                    # Login page
+├── dashboard/                   # Dashboard module
+│   ├── index.php
+│   ├── ajax/
+│   └── assets/
+├── auth/                       # Authentication module
+│   ├── login.php
+│   ├── logout.php
+│   ├── forgot-password.php
+│   └── session-manager.php
+├── users/                      # User management
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   └── ajax/
+├── roles/                      # Role management
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   └── permissions.php
+├── branches/                   # Branch management
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   └── settings.php
+├── menu/                       # Menu management
+│   ├── categories/
+│   ├── items/
+│   └── branch-menu/
+├── orders/                     # Order management
+│   ├── index.php
+│   ├── details.php
+│   └── ajax/
+├── tables/                     # Table management
+│   ├── index.php
+│   ├── create.php
+│   ├── qrcodes/
+│   └── floor-plan.php
+├── promotions/                 # Promotion management
+│   ├── index.php
+│   ├── create.php
+│   └── analytics.php
+├── reports/                    # Reporting module
+│   ├── sales/
+│   ├── staff/
+│   └── custom/
+├── notifications/              # Notification module
+│   ├── index.php
+│   ├── templates/
+│   └── firebase/
+├── settings/                   # System settings
+│   ├── general/
+│   ├── features/
+│   └── security/
+├── includes/                   # Shared components
+│   ├── header.php
+│   ├── footer.php
+│   ├── sidebar.php
+│   ├── auth-check.php
+│   ├── database.php
+│   ├── functions.php
+│   └── security.php
+├── assets/                     # Static assets
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── api/                        # API endpoints
+│   ├── auth.php
+│   ├── users.php
+│   ├── orders.php
+│   └── notifications.php
+└── logs/                       # System logs
+    ├── access.log
+    ├── error.log
+    └── activity.log
+
+DEVELOPMENT PHASES:
+------------------
+
+Phase 1: Core Infrastructure (Weeks 1-2)
+- Database schema updates
+- Authentication system
+- Basic role-based access control
+- Session management
+- Security framework
+- Basic admin layout
+
+Phase 2: User & Role Management (Weeks 3-4)
+- User CRUD operations
+- Role management system
+- Permission matrix implementation
+- User assignment to branches
+- Activity logging
+
+Phase 3: Dashboard & Analytics (Weeks 5-6)
+- Real-time dashboard
+- Basic analytics
+- Order monitoring
+- System health indicators
+- Notification system foundation
+
+Phase 4: Core Operations (Weeks 7-10)
+- Order management system
+- Menu management
+- Table management
+- Branch operations
+- Staff scheduling
+
+Phase 5: Advanced Features (Weeks 11-14)
+- Promotion system
+- Customer service module
+- Advanced reporting
+- Firebase integration
+- Push notifications
+
+Phase 6: Integration & Testing (Weeks 15-16)
+- Third-party integrations
+- Performance optimization
+- Security testing
+- User acceptance testing
+- Documentation
+
+Phase 7: Deployment & Training (Week 17)
+- Production deployment
+- Staff training
+- Go-live support
+- Monitoring setup
+
+FEATURE TOGGLE SYSTEM:
+--------------------
+
+The Admin role will have complete control over system features through 
+a comprehensive feature toggle system:
+
+FEATURE CATEGORIES:
+1. Ordering Features
+   - Dine-in orders
+   - Takeaway orders
+   - Delivery orders
+   - Online payments
+   - QR code ordering
+
+2. Menu Features
+   - Category management
+   - Item customization
+   - Inventory tracking
+   - Pricing management
+   - Menu scheduling
+
+3. Staff Features
+   - Staff scheduling
+   - Performance tracking
+   - Communication tools
+   - Task management
+   - Shift management
+
+4. Customer Features
+   - Feedback system
+   - Loyalty program
+   - Promotions
+   - Service requests
+   - Notifications
+
+5. System Features
+   - Multi-branch support
+   - Reporting
+   - Analytics
+   - Integrations
+   - Security features
+
+ADMIN SUPER POWERS:
+------------------
+
+The Admin role will have exclusive access to:
+
+1. System Configuration:
+   - Database operations
+   - System maintenance mode
+   - Backup and restore
+   - System updates
+   - Debugging tools
+
+2. User Management:
+   - Create/modify any user
+   - Assign any role
+   - Reset any password
+   - Manage sessions
+   - Access logs
+
+3. Feature Control:
+   - Enable/disable any feature
+   - Configure feature parameters
+   - Set feature restrictions
+   - Monitor feature usage
+   - Feature analytics
+
+4. Security Control:
+   - Security settings
+   - Access restrictions
+   - Rate limiting
+   - IP whitelisting/blacklisting
+   - Security audits
+
+5. System Monitoring:
+   - Performance metrics
+   - Error logs
+   - System health
+   - Resource usage
+   - Uptime monitoring
+
+NOTIFICATION SYSTEM:
+------------------
+
+The Firebase web push notification system will support:
+
+1. Order Notifications:
+   - New order alerts
+   - Order status changes
+   - Order cancellations
+   - Delivery updates
+   - Payment confirmations
+
+2. Staff Notifications:
+   - Shift reminders
+   - Task assignments
+   - Performance updates
+   - Schedule changes
+   - Urgent alerts
+
+3. Customer Service:
+   - Service requests
+   - Feedback submissions
+   - Complaint alerts
+   - Resolution updates
+   - Satisfaction surveys
+
+4. System Notifications:
+   - Maintenance alerts
+   - System updates
+   - Security warnings
+   - Feature changes
+   - Emergency notifications
+
+IMPLEMENTATION PRIORITIES:
+------------------------
+
+1. Security First
+   - All user inputs validated
+   - All database queries parameterized
+   - All sessions secured
+   - All sensitive data encrypted
+   - Comprehensive logging
+
+2. Performance
+   - Efficient database queries
+   - Optimized asset loading
+   - Caching strategies
+   - Minimal API calls
+   - Responsive design
+
+3. User Experience
+   - Intuitive interface
+   - Clear navigation
+   - Contextual help
+   - Mobile responsive
+   - Accessibility compliance
+
+4. Scalability
+   - Modular architecture
+   - Clean code structure
+   - Database optimization
+   - Load balancing ready
+   - Future-proof design
+
+SUCCESS METRICS:
+---------------
+
+1. User Adoption
+   - 90% staff usage within first month
+   - 95% reduction in manual processes
+   - 80% improvement in order processing time
+
+2. System Performance
+   - < 2 second page load times
+   - 99.9% uptime
+   - < 1 second API response times
+   - Real-time notifications < 500ms
+
+3. Business Impact
+   - 20% increase in order accuracy
+   - 30% improvement in staff efficiency
+   - 25% reduction in customer complaints
+   - 15% increase in customer satisfaction
+
+4. Security Metrics
+   - 0 security breaches
+   - 100% vulnerability patch compliance
+   - < 0.1% false positive security alerts
+   - Complete audit trail coverage
+
+CONCLUSION:
+-----------
+
+This comprehensive admin panel will provide complete control over the 
+Lunadine restaurant operations with robust security, scalability, and 
+user experience. The role-based access control ensures that each staff 
+member has the appropriate level of access to perform their duties 
+efficiently while maintaining system security and integrity.
+
+The Admin role will have ultimate control over the system with the ability 
+to enable/disable features, manage all users, and monitor system health. 
+The Firebase integration will ensure real-time communication and 
+notifications across all levels of the organization.
+
+===============================================================================
+END OF ADMIN PANEL DEVELOPMENT PLAN
+===============================================================================
